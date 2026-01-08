@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { AuthKitToken } from "@picahq/authkit-node";
+import { AuthKitToken } from "@picahq/authkit-token";
 
 const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
@@ -13,7 +13,8 @@ export async function OPTIONS(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-    const authKitToken = new AuthKitToken(process.env.PICA_SECRET_KEY!);
+    const authKitToken = new AuthKitToken(process.env.PICA_SECRET_KEY!, {
+    });
 
     const token = await authKitToken.create({
         identity: "userId",
